@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 #[Fillable(['firstname', 'lastname', 'username', 'email', 'password', 'status'])]
 #[Hidden(['password', 'remember_token'])]
@@ -45,5 +46,20 @@ class User extends Authenticatable implements JWTSubject
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Get all organizations associated with this user.
+     */
+    public function organizations(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Organization::class,
+            'organization_user',
+            'user_id',
+            'organization_id'
+        )
+        ->withPivot(['id', 'role', 'status'])
+        ->withTimestamps();
     }
 }
