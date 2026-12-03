@@ -14,6 +14,8 @@ class SendWelcomeEmail implements ShouldQueue
      use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     protected User $user;
+    public $tries = 3;
+    public $backoff = 10;
 
     /**
      * Create a new job instance.
@@ -34,6 +36,14 @@ class SendWelcomeEmail implements ShouldQueue
                 $message->to($this->user->email)
                 ->subject('Welcome Email');
             }
+        );
+    }
+
+    public function failed(?Throwable $exception): void
+    {
+        // Log the failure
+        logger()->error(
+            'Welcome email failed: ' . $exception?->getMessage()
         );
     }
 }

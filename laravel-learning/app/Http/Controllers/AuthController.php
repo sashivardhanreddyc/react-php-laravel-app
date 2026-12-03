@@ -6,6 +6,7 @@ use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
 use App\Services\AuthService;
 use Illuminate\Http\JsonResponse;
+use App\Jobs\SendWelcomeEmail;
 
 class AuthController extends Controller
 {
@@ -24,6 +25,9 @@ class AuthController extends Controller
         $result = $this->authService->register(
             $request->validated()
         );
+
+        // Dispatch the Job
+        SendWelcomeEmail::dispatch($user);
 
         return response()->json([
             'success' => true,
