@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Traits;
+
+trait ApiResponse
+{
+    protected function successResponse(
+        $data = null,
+        string $message = 'Success',
+        int $statusCode = 200,
+        $meta = null
+    ) {
+        return response()->json([
+            'success' => true,
+            'message' => $message,
+            'data' => $data,
+            'meta' => $meta,
+            'errors' => null
+        ], $statusCode);
+    }
+
+    protected function errorResponse(
+        string $message = 'Something went wrong',
+        int $statusCode = 400,
+        $errors = null
+    ) {
+        return response()->json([
+            'success' => false,
+            'message' => $message,
+            'data' => null,
+            'meta' => null,
+            'errors' => $errors
+        ], $statusCode);
+    }
+}

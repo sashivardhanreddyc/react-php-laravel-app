@@ -9,13 +9,14 @@ use App\Http\Controllers\OrganizationUserController;
 use App\Http\Controllers\IndividualUserController;
 
 //Public Authentication APIs
-Route::post('/register', [AuthController::class, 'register'])
+Route::middleware('throttle:login')->post('/register', [AuthController::class, 'register'])
 ->name('auth.register');
-Route::post('/login', [AuthController::class, 'login'])
+Route::middleware('throttle:login')->post('/login', [AuthController::class, 'login'])
 ->name('auth.login');
 
 // Protected authentication APIs
 Route::middleware('auth:api')
+    ->middleware('throttle:api')
     ->prefix('auth')
     ->group(function () {
 
@@ -39,7 +40,7 @@ Route::middleware('auth:api')
 // });
 
 // Protected APIs
-Route::middleware(['auth:api'])->group(function () {
+Route::middleware(['auth:api'])->middleware('throttle:api')->group(function () {
 
     // Organization APIs
 
@@ -136,7 +137,7 @@ Route::middleware(['auth:api'])->group(function () {
 
 });
 
-Route::middleware('auth:api')->group(function () {
+Route::middleware('auth:api')->middleware('throttle:api')->group(function () {
     Route::get('/profile', function (Request $request) {
         return $request->user();
     });
