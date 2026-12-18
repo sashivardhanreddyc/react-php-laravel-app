@@ -3,7 +3,7 @@
 namespace App\Services;
 
 use App\Models\Organization;
-use App\Repositories\OrganizatihonRepository;
+use App\Repositories\OrganizationRepository;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;

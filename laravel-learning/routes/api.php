@@ -27,16 +27,16 @@ Route::middleware('auth:api')
 
     });
 
-Route::middleware(['auth:api', 'check.user.status'])->group(function(){
-    Route::get('/users', [UserController::class, 'index']);
-    Route::get('/users/{id}', [UserController::class, 'show']);
-    Route::post('/users', [UserController::class, 'store']);
-    Route::put('/users/{id}', [UserController::class, 'update']);
-    Route::patch('/users/{id}', [UserController::class, 'update']);
-    Route::delete('/users/{id}', [UserController::class, 'destroy']);
+// Route::middleware(['auth:api', 'check.user.status'])->group(function(){
+//     Route::get('/users', [UserController::class, 'index']);
+//     Route::get('/users/{id}', [UserController::class, 'show']);
+//     Route::post('/users', [UserController::class, 'store']);
+//     Route::put('/users/{id}', [UserController::class, 'update']);
+//     Route::patch('/users/{id}', [UserController::class, 'update']);
+//     Route::delete('/users/{id}', [UserController::class, 'destroy']);
 
-    Route::post('/employees', [EmployeeController::class, 'store']);
-});
+//     Route::post('/employees', [EmployeeController::class, 'store']);
+// });
 
 // Protected APIs
 Route::middleware(['auth:api'])->group(function () {
@@ -94,7 +94,7 @@ Route::middleware(['auth:api'])->group(function () {
         });
 
     // Individual Users
-    Route::prefix('individual-users')->group(function () {
+    Route::prefix('users')->group(function () {
 
         Route::get('/', [
             IndividualUserController::class,
